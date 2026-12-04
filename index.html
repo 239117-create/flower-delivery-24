@@ -18,6 +18,15 @@
             border: 1px solid #e6cfd8;
             border-radius: 8px;
         }
+        button {
+            margin-top: 10px;
+            padding: 8px 14px;
+            background-color: #b03060;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
         .result {
             font-weight: bold;
             font-size: 18px;
@@ -31,19 +40,27 @@
         <h3>Підрахунок вартості замовлення квітів</h3>
         <p>Букет «Весняна ніжність» (15 тюльпанів): <strong>650 грн</strong></p>
         <p>Дизайнерське крафтове пакування: <strong>90 грн</strong></p>
+        <p>Фірмова вітальна листівка: <strong>50 грн</strong></p>
         <p>Кур'єрська доставка по місту: <strong>150 грн</strong></p>
+        <button onclick="applyDiscount()">Застосувати знижку 10% постійного клієнта</button>
         <p class="result" id="total"></p>
     </div>
 
     <script>
         let bouquetPrice = 650;
         let wrappingPrice = 90;
+        let postcardPrice = 50;
         let deliveryPrice = 150;
-        let total = bouquetPrice + wrappingPrice + deliveryPrice;
+        let total = bouquetPrice + wrappingPrice + postcardPrice + deliveryPrice;
 
-        alert("Загальна сума замовлення квітів з доставкою: " + total + " грн");
         document.getElementById("total").textContent =
             "Загальна сума замовлення: " + total + " грн";
+
+        function applyDiscount() {
+            let discounted = Math.round(total * 0.9);
+            document.getElementById("total").textContent =
+                "Сума замовлення зі знижкою 10%: " + discounted + " грн";
+        }
     </script>
 </body>
 </html>
