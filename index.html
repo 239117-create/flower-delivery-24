@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Замовлення квітів з доставкою</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #fdf8fa;
+            color: #2c3e50;
+        }
+        .order-card {
+            max-width: 480px;
+            padding: 20px;
+            background: #ffffff;
+            border: 1px solid #e6cfd8;
+            border-radius: 8px;
+        }
+        .result {
+            font-weight: bold;
+            font-size: 18px;
+            color: #b03060;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="order-card">
+        <h3>Підрахунок вартості замовлення квітів</h3>
+        <p>Букет «Весняна ніжність» (15 тюльпанів): <strong>650 грн</strong></p>
+        <p>Дизайнерське крафтове пакування: <strong>90 грн</strong></p>
+        <p>Кур'єрська доставка по місту: <strong>150 грн</strong></p>
+        <p class="result" id="total"></p>
+    </div>
+
+    <script>
+        let bouquetPrice = 650;
+        let wrappingPrice = 90;
+        let deliveryPrice = 150;
+        let total = bouquetPrice + wrappingPrice + deliveryPrice;
+
+        alert("Загальна сума замовлення квітів з доставкою: " + total + " грн");
+        document.getElementById("total").textContent =
+            "Загальна сума замовлення: " + total + " грн";
+    </script>
+</body>
+</html>
